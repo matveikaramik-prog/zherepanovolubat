@@ -1,0 +1,22 @@
+<form id="form">
+  <input type="text" id="message" placeholder="Напиши предложение" required />
+  <button type="submit">Отправить</button>
+</form>
+
+<script>
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const message = document.getElementById("message").value;
+
+  await fetch("https://your-server.com/send", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ message })
+  });
+
+  alert("Отправлено!");
+});
+</script>
